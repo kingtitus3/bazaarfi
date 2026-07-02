@@ -1,0 +1,29 @@
+{
+  "name": "bazaarfi",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.8.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:migrate": "pnpm --filter @bazaarfi/web db:migrate",
+    "db:generate": "pnpm --filter @bazaarfi/web db:generate",
+    "test:program": "tsx --test tests/bazaarfi.test.ts"
+  },
+  "devDependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "@types/node": "^24.0.0",
+    "anchor-bankrun": "^0.5.0",
+    "solana-bankrun": "^0.4.0",
+    "tsx": "^4.22.0",
+    "turbo": "^2.10.2",
+    "typescript": "^5.9.0"
+  }
+}

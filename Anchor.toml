@@ -1,0 +1,25 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+bazaarfi = "EmM2mjKXruMuSHWJmRiFZed9vypWn7oxL1CzgBws3Rhp"
+
+[programs.devnet]
+bazaarfi = "EmM2mjKXruMuSHWJmRiFZed9vypWn7oxL1CzgBws3Rhp"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "pnpm exec tsx --test tests/bazaarfi.test.ts"
+
+[test.validator]
+url = "https://api.mainnet-beta.solana.com"

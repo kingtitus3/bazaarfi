@@ -1,0 +1,1619 @@
+{
+  "address": "EmM2mjKXruMuSHWJmRiFZed9vypWn7oxL1CzgBws3Rhp",
+  "metadata": {
+    "name": "bazaarfi",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "BazaarFi: trustless any-asset-for-any-asset trading on Solana"
+  },
+  "instructions": [
+    {
+      "name": "accept_trade",
+      "docs": [
+        "Atomic settlement: taker's assets to maker, escrow to taker, fee to",
+        "treasury — all in one transaction, or nothing at all."
+      ],
+      "discriminator": [
+        139,
+        218,
+        29,
+        95,
+        124,
+        75,
+        64,
+        116
+      ],
+      "accounts": [
+        {
+          "name": "taker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "maker",
+          "writable": true
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "trade.maker",
+                "account": "Trade"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "token_2022_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "activate_trade",
+      "docs": [
+        "Verify full escrow and open the trade to takers."
+      ],
+      "discriminator": [
+        33,
+        29,
+        135,
+        125,
+        56,
+        200,
+        216,
+        86
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_trade",
+      "docs": [
+        "Maker cancels; SOL escrow refunds immediately, tokens via `reclaim_token`."
+      ],
+      "discriminator": [
+        124,
+        66,
+        91,
+        59,
+        175,
+        107,
+        208,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_trade",
+      "docs": [
+        "Close a settled/emptied trade account and recover rent."
+      ],
+      "discriminator": [
+        161,
+        199,
+        69,
+        82,
+        9,
+        63,
+        203,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_trade",
+      "docs": [
+        "Create a trade with full give/receive manifests. Assets are escrowed",
+        "afterwards via `deposit_sol` / `deposit_token`."
+      ],
+      "discriminator": [
+        183,
+        82,
+        24,
+        245,
+        248,
+        30,
+        204,
+        246
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "arg",
+                "path": "seed"
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "seed",
+          "type": "u64"
+        },
+        {
+          "name": "give",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "AssetSpec"
+              }
+            }
+          }
+        },
+        {
+          "name": "receive",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "AssetSpec"
+              }
+            }
+          }
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        },
+        {
+          "name": "allowed_taker",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "counter_to",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit_sol",
+      "docs": [
+        "Escrow the SOL leg of the offer."
+      ],
+      "discriminator": [
+        108,
+        81,
+        78,
+        117,
+        125,
+        155,
+        56,
+        200
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "deposit_token",
+      "docs": [
+        "Escrow one token/NFT leg of the offer into a trade-owned vault."
+      ],
+      "discriminator": [
+        11,
+        156,
+        96,
+        218,
+        39,
+        163,
+        180,
+        19
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "maker_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "vault_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "trade"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "expire_trade",
+      "docs": [
+        "Permissionless crank that enforces the deadline on-chain."
+      ],
+      "discriminator": [
+        239,
+        159,
+        231,
+        250,
+        222,
+        50,
+        57,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "cranker",
+          "docs": [
+            "Anyone may crank an expiry — it only enforces the on-chain deadline."
+          ],
+          "signer": true
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "trade.maker",
+                "account": "Trade"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "maker",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_config",
+      "docs": [
+        "Bootstrap protocol config. Callable once, by the upgrade authority."
+      ],
+      "discriminator": [
+        208,
+        127,
+        21,
+        1,
+        194,
+        190,
+        196,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        },
+        {
+          "name": "treasury",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "reclaim_token",
+      "docs": [
+        "Reclaim one escrowed token/NFT after cancel/expiry; closes the vault."
+      ],
+      "discriminator": [
+        65,
+        125,
+        219,
+        141,
+        29,
+        125,
+        61,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "maker",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "trade"
+          ]
+        },
+        {
+          "name": "trade",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "trade.seed",
+                "account": "Trade"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "maker_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "maker"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "vault_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "trade"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "update_config",
+      "docs": [
+        "Update fee, treasury, pause flag, or authority. Authority only."
+      ],
+      "discriminator": [
+        29,
+        158,
+        252,
+        191,
+        10,
+        83,
+        219,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_bps",
+          "type": {
+            "option": "u16"
+          }
+        },
+        {
+          "name": "treasury",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "paused",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "new_authority",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Trade",
+      "discriminator": [
+        132,
+        139,
+        123,
+        31,
+        157,
+        196,
+        244,
+        190
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AssetDeposited",
+      "discriminator": [
+        97,
+        219,
+        56,
+        126,
+        243,
+        136,
+        59,
+        195
+      ]
+    },
+    {
+      "name": "TradeAccepted",
+      "discriminator": [
+        111,
+        233,
+        226,
+        39,
+        146,
+        226,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "TradeActivated",
+      "discriminator": [
+        200,
+        175,
+        76,
+        38,
+        140,
+        37,
+        110,
+        207
+      ]
+    },
+    {
+      "name": "TradeCancelled",
+      "discriminator": [
+        228,
+        218,
+        59,
+        27,
+        43,
+        158,
+        22,
+        227
+      ]
+    },
+    {
+      "name": "TradeCreated",
+      "discriminator": [
+        110,
+        86,
+        122,
+        20,
+        81,
+        78,
+        181,
+        72
+      ]
+    },
+    {
+      "name": "TradeExpiredEvent",
+      "discriminator": [
+        246,
+        69,
+        201,
+        234,
+        72,
+        158,
+        176,
+        190
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidAssetCount",
+      "msg": "Trade sides must contain between 1 and 16 assets"
+    },
+    {
+      "code": 6001,
+      "name": "ZeroAmount",
+      "msg": "Asset amounts must be greater than zero"
+    },
+    {
+      "code": 6002,
+      "name": "DuplicateAsset",
+      "msg": "Duplicate asset in trade side"
+    },
+    {
+      "code": 6003,
+      "name": "DuplicateSol",
+      "msg": "At most one SOL entry is allowed per trade side"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidExpiry",
+      "msg": "Trade duration out of bounds (1 hour to 90 days)"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidStatus",
+      "msg": "Trade is not in the required status for this action"
+    },
+    {
+      "code": 6006,
+      "name": "TradeExpired",
+      "msg": "Trade has expired"
+    },
+    {
+      "code": 6007,
+      "name": "NotExpiredYet",
+      "msg": "Trade has not expired yet"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidAssetIndex",
+      "msg": "Asset index out of bounds"
+    },
+    {
+      "code": 6009,
+      "name": "AlreadyDeposited",
+      "msg": "Asset already deposited"
+    },
+    {
+      "code": 6010,
+      "name": "AssetMismatch",
+      "msg": "Asset spec does not match the provided accounts"
+    },
+    {
+      "code": 6011,
+      "name": "IncompleteEscrow",
+      "msg": "Not all offered assets have been escrowed"
+    },
+    {
+      "code": 6012,
+      "name": "UnauthorizedMaker",
+      "msg": "Only the maker may perform this action"
+    },
+    {
+      "code": 6013,
+      "name": "UnauthorizedTaker",
+      "msg": "This trade is restricted to a specific taker"
+    },
+    {
+      "code": 6014,
+      "name": "SelfTrade",
+      "msg": "The maker cannot accept their own trade"
+    },
+    {
+      "code": 6015,
+      "name": "Paused",
+      "msg": "Protocol is paused"
+    },
+    {
+      "code": 6016,
+      "name": "FeeTooHigh",
+      "msg": "Fee exceeds the hard cap"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidTreasury",
+      "msg": "Treasury account does not match config"
+    },
+    {
+      "code": 6018,
+      "name": "ForbiddenMintExtension",
+      "msg": "Mint uses a Token-2022 extension that is not supported"
+    },
+    {
+      "code": 6019,
+      "name": "NotAnNft",
+      "msg": "Mint is not a valid non-fungible (supply 1, decimals 0)"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidTokenAccount",
+      "msg": "Token account does not match the expected associated token address"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidTokenProgram",
+      "msg": "Token program does not match the mint owner"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidRemainingAccounts",
+      "msg": "Wrong number of remaining accounts for this trade"
+    },
+    {
+      "code": 6023,
+      "name": "InsufficientEscrow",
+      "msg": "Escrow vault balance is insufficient"
+    },
+    {
+      "code": 6024,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6025,
+      "name": "EscrowNotEmpty",
+      "msg": "Escrow must be fully reclaimed before closing"
+    },
+    {
+      "code": 6026,
+      "name": "NotUpgradeAuthority",
+      "msg": "Signer is not the program upgrade authority"
+    }
+  ],
+  "types": [
+    {
+      "name": "AssetDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          },
+          {
+            "name": "asset",
+            "type": {
+              "defined": {
+                "name": "AssetSpec"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AssetSpec",
+      "docs": [
+        "A single asset inside a trade bundle.",
+        "",
+        "`Nft` is a Metaplex-style non-fungible: supply 1, decimals 0. `Spl` covers",
+        "fungibles on both the classic Token program and Token-2022 (the executing",
+        "token program is derived from the mint's owner at transfer time)."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Sol",
+            "fields": [
+              {
+                "name": "lamports",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "Spl",
+            "fields": [
+              {
+                "name": "mint",
+                "type": "pubkey"
+              },
+              {
+                "name": "amount",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "Nft",
+            "fields": [
+              {
+                "name": "mint",
+                "type": "pubkey"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "docs": [
+              "Protocol fee in basis points, applied to SOL legs at settlement."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "paused",
+            "docs": [
+              "Circuit breaker: blocks new trades and settlements, never withdrawals."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trade",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "seed",
+            "docs": [
+              "Client-chosen seed so a maker can hold many trades."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "TradeStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "escrowed_lamports",
+            "docs": [
+              "SOL currently escrowed in this account on top of rent."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "allowed_taker",
+            "docs": [
+              "If set, only this wallet may accept (private trades / counter offers)."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "counter_to",
+            "docs": [
+              "If this trade is a counter offer, the trade it responds to."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "taker",
+            "docs": [
+              "The wallet that accepted the trade, once completed."
+            ],
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "give",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "AssetSpec"
+                }
+              }
+            }
+          },
+          {
+            "name": "receive",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "AssetSpec"
+                }
+              }
+            }
+          },
+          {
+            "name": "deposited",
+            "docs": [
+              "Parallel to `give`: whether each offered asset has been escrowed."
+            ],
+            "type": {
+              "vec": "bool"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeAccepted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "taker",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeActivated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          },
+          {
+            "name": "seed",
+            "type": "u64"
+          },
+          {
+            "name": "give",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "AssetSpec"
+                }
+              }
+            }
+          },
+          {
+            "name": "receive",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "AssetSpec"
+                }
+              }
+            }
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "allowed_taker",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "counter_to",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeExpiredEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trade",
+            "type": "pubkey"
+          },
+          {
+            "name": "maker",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Initialized"
+          },
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Completed"
+          },
+          {
+            "name": "Cancelled"
+          },
+          {
+            "name": "Expired"
+          }
+        ]
+      }
+    }
+  ]
+}
